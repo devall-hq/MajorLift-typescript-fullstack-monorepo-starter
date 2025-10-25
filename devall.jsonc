@@ -1,0 +1,105 @@
+{
+  "$schema": "https://dev-all.com/schema.json",
+  "description": "Monorepo orchestrating a server and app workspace via root scripts. Development mode concurrently starts @mono/server (start) and @mono/app (dev), with a PostgreSQL database running in Docker exposed on host port 5333. Build uses TypeScript and Jest for testing, with linting via Prettier and ESLint.",
+  "dashboard": {
+    "port": 7777,
+    "websocketPort": 9082,
+    "openBrowser": true,
+    "projectName": "mono",
+    "emoji": "🧩",
+    "description": "Mono repo dev orchestrator with Dockerized Postgres on 5333"
+  },
+  "services": [
+    {
+      "id": "root-dev",
+      "name": "Dev Orchestrator (root)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "autostart": true,
+      "autoOpen": false,
+      "icon": "Server"
+    },
+    {
+      "id": "root-start",
+      "name": "Production Start (root)",
+      "command": "npm",
+      "args": [
+        "run",
+        "start"
+      ],
+      "secondary": true,
+      "icon": "Rocket"
+    }
+  ],
+  "commands": [
+    {
+      "id": "build-root",
+      "name": "Build (root)",
+      "description": "Run production build: builds @mono/app and compiles TypeScript.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "icon": "Package"
+    },
+    {
+      "id": "test-root",
+      "name": "Test (root)",
+      "description": "Run Jest test suite.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "icon": "TestTube"
+    },
+    {
+      "id": "test-update-root",
+      "name": "Test: Update Snapshots",
+      "description": "Run Jest with snapshot updates.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test-update"
+      ],
+      "icon": "TestTube"
+    },
+    {
+      "id": "test-all-workspaces",
+      "name": "Test: All Workspaces",
+      "description": "Run tests across all workspaces via Yarn workspaces foreach.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test-all"
+      ],
+      "icon": "TestTube"
+    },
+    {
+      "id": "lint-root",
+      "name": "Lint (root)",
+      "description": "Format and remove unused imports as defined by the lint script.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "icon": "Wrench"
+    },
+    {
+      "id": "eslint-check",
+      "name": "ESLint: Check",
+      "description": "Run ESLint on JS/TS sources.",
+      "command": "npm",
+      "args": [
+        "run",
+        "eslint-check"
+      ],
+      "icon": "CheckCircle"
+    }
+  ]
+}
